@@ -1,0 +1,38 @@
+name: Feature request
+description: Suggest a capability that fits what TamaDB is for
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the suggestion. For open-ended ideas or questions, [Discussions](https://github.com/teneriscc/TamaDB/discussions) is usually a better start.
+
+        TamaDB is a transmission cache. It deliberately does not apply business logic, derive new values, aggregate across documents, run complex queries or joins, or store data permanently. Requests in those directions will be declined.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: Describe your use case and what you do today. The problem matters more than the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like TamaDB to do?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
+      description: Other ways you tried to solve it, including doing it outside TamaDB.
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: I understand that TamaDB is a transmission cache and does not do business logic, aggregation, joins or permanent storage.
+          required: true
+        - label: I searched the existing issues and discussions.
+          required: true

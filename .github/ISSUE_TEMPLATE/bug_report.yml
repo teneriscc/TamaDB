@@ -1,0 +1,85 @@
+name: Bug report
+description: Something does not work as documented
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Before you submit:
+
+        - Check the [user manual](https://github.com/teneriscc/TamaDB/blob/main/docs/user-manual.md) and the existing issues.
+        - Questions and ideas belong in [Discussions](https://github.com/teneriscc/TamaDB/discussions).
+        - Security problems must **not** be posted here. Follow [SECURITY.md](https://github.com/teneriscc/TamaDB/blob/main/SECURITY.md).
+        - TamaDB Increment 1 has known limitations (no authentication or TLS, best-effort webhook delivery). They are listed in SECURITY.md and are not bugs.
+  - type: input
+    id: version
+    attributes:
+      label: TamaDB version
+      description: The `version` field returned by `GET /health` or `GET /api/v1/info`.
+      placeholder: "the version from /health"
+    validations:
+      required: true
+  - type: dropdown
+    id: how-run
+    attributes:
+      label: How are you running TamaDB?
+      options:
+        - Docker image
+        - Docker Compose
+        - From source (npm start)
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: storage-mode
+    attributes:
+      label: Storage mode
+      description: The `storageMode` field returned by `GET /health`.
+      options:
+        - auto
+        - memory
+        - disk
+        - hybrid
+        - I do not know
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe what you saw, including any error code or message.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: The smallest set of requests that shows the problem. Include the schema, the documents and the `curl` commands if you can.
+      placeholder: |
+        1. Register the schema ...
+        2. Ingest ...
+        3. Retrieve ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or responses
+      description: Relevant server log lines or API responses. Remove anything private first.
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and discussions.
+          required: true
+        - label: This is not a security vulnerability (those go through SECURITY.md).
+          required: true
